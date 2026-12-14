@@ -3,6 +3,7 @@ package com.tareitas.tareitas.controller;
 import com.tareitas.tareitas.model.Task;
 import com.tareitas.tareitas.repository.TaskRepository;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -14,7 +15,6 @@ import java.util.List;
 public class TaskController {
 
     private final TaskRepository taskRepository;
-
 
     public TaskController(TaskRepository taskRepository) {
         this.taskRepository = taskRepository;
@@ -28,13 +28,14 @@ public class TaskController {
 
     // 2. CREAR UNA NUEVA TAREA
     @PostMapping
-    public Task createTask(@Valid @RequestBody Task task) {
-        return taskRepository.save(task);
+    public ResponseEntity<Task> createTask(@Valid @RequestBody Task task) {
+        Task savedTask = taskRepository.save(task);
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedTask);
     }
 
     // 3. ACTUALIZAR UNA TAREA
     @PutMapping("/{id}")
-    public ResponseEntity<Task> updateTask(@PathVariable Long id, @RequestBody Task taskDetails) {
+    public ResponseEntity<Task> updateTask(@PathVariable Long id, @Valid @RequestBody Task taskDetails) {
         return taskRepository.findById(id)
                 .map(task -> {
                     task.setName(taskDetails.getName());
