@@ -15,24 +15,24 @@ public class TaskController {
 
     private final TaskRepository taskRepository;
 
-    // Inyección de dependencias por constructor
+
     public TaskController(TaskRepository taskRepository) {
         this.taskRepository = taskRepository;
     }
 
-    // 1. OBTENER TODAS LAS TAREAS (Reemplaza a load() de localStorage)
+    // 1. OBTENER TODAS LAS TAREAS
     @GetMapping
     public List<Task> getAllTasks() {
         return taskRepository.findAll();
     }
 
-    // 2. CREAR UNA NUEVA TAREA (Reemplaza a addTask())
+    // 2. CREAR UNA NUEVA TAREA
     @PostMapping
     public Task createTask(@Valid @RequestBody Task task) {
         return taskRepository.save(task);
     }
 
-    // 3. ACTUALIZAR UNA TAREA (Para los botones "Completar" y "Progreso")
+    // 3. ACTUALIZAR UNA TAREA
     @PutMapping("/{id}")
     public ResponseEntity<Task> updateTask(@PathVariable Long id, @RequestBody Task taskDetails) {
         return taskRepository.findById(id)
@@ -48,7 +48,7 @@ public class TaskController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    // 4. ELIMINAR UNA TAREA (Reemplaza a deleteTask())
+    // 4. ELIMINAR UNA TAREA
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteTask(@PathVariable Long id) {
         if (taskRepository.existsById(id)) {
