@@ -11,7 +11,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/tasks")
-@CrossOrigin(origins = "*") // Permite que tu frontend (HTML/JS) se conecte sin bloqueo CORS
+@CrossOrigin(origins = "*")
 public class TaskController {
 
     private final TaskRepository taskRepository;
